@@ -1,0 +1,12 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Undkonsorten\PowermailSubscription\:
+    resource: '../Classes/*'
+
+#  # You can register a concrete implementation in your site package like this:
+#  Undkonsorten\PowermailSubscription\Connector\ConnectorInterface:
+#    class: 'Undkonsorten\PowermailSubscription\Connector\RegisteraddressConnector'

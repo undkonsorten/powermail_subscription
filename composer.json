@@ -1,0 +1,40 @@
+{
+	"name": "undkonsorten/powermail-subscription",
+	"type": "typo3-cms-extension",
+	"description": "Finisher for a newsletter signup within a powermail form.",
+	"homepage": "https://www.undkonsorten.com",
+	"license": [
+		"GPL-2.0+"
+	],
+	"authors": [
+		{
+			"name": "Felix Althaus",
+			"email": "felix.althaus@undkonsorten.com"
+		},
+		{
+			"name": "Karsten Nowak",
+			"email": "nowak@undkonsorten.com"
+		}
+	],
+	"keywords": [
+		"library"
+	],
+	"support": {
+		"issues": "https://support.undkonsorten.com/"
+	},
+	"require": {
+		"typo3/cms-core": "^12.4 || ^13.4",
+		"in2code/powermail": "^11 || ^12 || ^13",
+		"afm/registeraddress": "^6.1.5"
+	},
+	"autoload": {
+		"psr-4": {
+			"Undkonsorten\\PowermailSubscription\\": "Classes/"
+		}
+	},
+	"extra": {
+		"typo3/cms": {
+			"extension-key": "powermail_subscription"
+		}
+	}
+}
