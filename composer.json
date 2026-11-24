@@ -23,9 +23,12 @@
 		"issues": "https://support.undkonsorten.com/"
 	},
 	"require": {
-		"typo3/cms-core": "^12.4 || ^13.4",
-		"in2code/powermail": "^11 || ^12 || ^13",
-		"afm/registeraddress": "^6.1.5"
+		"typo3/cms-core": "^13.4 || ^14.3",
+		"in2code/powermail": "^13 || ^14"
+	},
+	"suggest": {
+		"afm/registeraddress": "^6.1.5 - For the deprecated RegisteraddressConnector (TYPO3 13 only)",
+		"undkonsorten/form-subscription": "^1.0 - For the FormSubscriptionConnector (double opt-in via form_consent, addresses in tt_address, TYPO3 14)"
 	},
 	"autoload": {
 		"psr-4": {
@@ -33,6 +36,9 @@
 		}
 	},
 	"extra": {
+		"branch-alias": {
+			"dev-typo3-14": "1.1.x-dev"
+		},
 		"typo3/cms": {
 			"extension-key": "powermail_subscription"
 		}

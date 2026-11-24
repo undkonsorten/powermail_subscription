@@ -10,6 +10,7 @@ use In2code\Powermail\Domain\Model\Field;
 use In2code\Powermail\Domain\Model\Mail;
 use In2code\Powermail\Finisher\AbstractFinisher;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use Undkonsorten\PowermailSubscription\Connector\ConfigurableConnectorInterface;
 use Undkonsorten\PowermailSubscription\Connector\ConnectorInterface;
 use Undkonsorten\PowermailSubscription\Exception\FieldNotFoundException;
 use Undkonsorten\PowermailSubscription\Exception\MissingSenderEmailException;
@@ -72,6 +73,9 @@ class SubscriptionFinisher extends AbstractFinisher
             }
         }
 
+        if ($this->connector instanceof ConfigurableConnectorInterface) {
+            $this->connector->setConfiguration($this->configuration);
+        }
         $this->connector->subscribe($email, $consentText, $powermailValueMarkerMap, $additionalProperties, $pid);
         $mail->setAdditionalData(['externalSubscriptionUsed' => true]);
     }

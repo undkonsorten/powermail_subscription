@@ -9,6 +9,11 @@ use AFM\Registeraddress\Service\AddressService;
 use Symfony\Component\DependencyInjection\Attribute\Autoconfigure;
 use Undkonsorten\PowermailSubscription\Exception\MissingSetterException;
 
+/**
+ * @deprecated afm/registeraddress is not available for TYPO3 14. The connector still works with
+ *             TYPO3 13 and registeraddress installed, use the FormSubscriptionConnector for new
+ *             projects and with TYPO3 14. Will be removed in the next major version.
+ */
 #[Autoconfigure(public: true)]
 class RegisteraddressConnector implements ConnectorInterface
 {

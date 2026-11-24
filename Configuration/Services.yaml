@@ -6,7 +6,8 @@ services:
 
   Undkonsorten\PowermailSubscription\:
     resource: '../Classes/*'
-
-#  # You can register a concrete implementation in your site package like this:
-#  Undkonsorten\PowermailSubscription\Connector\ConnectorInterface:
-#    class: 'Undkonsorten\PowermailSubscription\Connector\RegisteraddressConnector'
+    # Connectors need optional packages, registered in Services.php only if they are installed
+    exclude:
+      - '../Classes/Connector/FormSubscriptionConnector.php'
+      - '../Classes/Connector/RegisteraddressConnector.php'
+      - '../Classes/EventListener/*'
