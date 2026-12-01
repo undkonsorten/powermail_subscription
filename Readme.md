@@ -53,15 +53,20 @@ the email address.
 ## FormSubscriptionConnector
 
 Newsletter sign-up with double opt-in via form_consent. form_subscription adds the address to
-`tt_address` after the approval, exactly like the sign-up forms of form_subscription:
+`tt_address` after the approval:
 
 1. The connector creates a form_consent Consent and sends the double opt-in mail (template
    `ConsentMail`, same template paths as the Consent finisher of form_consent:
    `plugin.tx_formconsent.view`, can be extended per finisher with `templateRootPaths`,
    `partialRootPaths` and `layoutRootPaths`). Nothing happens if the address is already subscribed.
+   Pending Consents of earlier submissions for the same address and folder (e.g. another
+   powermail form for the same newsletter) are expired first, so only the link in the newest mail
+   works - like the sign-up forms of form_subscription. Another folder (another newsletter) gets
+   its own Consent and mail.
 2. On approval (confirmation page with the form_consent plugin) the address is added to
    `tt_address` with a reference to the Consent, the optional success mail is sent and the
-   visitor is redirected to the optional success page.
+   visitor is redirected to the optional success page. form_subscription then makes the links of
+   the mail invalid, so the approved Consent cannot be dismissed afterwards.
 3. Dismissal and expiry are handled by form_consent, the unsubscription by the unsubscribe
    form of form_subscription.
 
@@ -79,14 +84,12 @@ plugin.tx_powermail.settings.setup {
         }
         subscriptionField = newsletter_subscription
         consentField = newsletter_consenttext
-        # tt_address storage folder
+        # Storage folder of the addresses and the consents (one folder = one newsletter)
         pid = 138
 
         formSubscription {
           # Page with the form_consent plugin (mandatory)
           confirmationPid = 5000
-          # Storage folder of the consents
-          consentStoragePid = 5001
           # Validity of the confirmation link in seconds, 0 = unlimited (default 86400)
           approvalPeriod = 604800
           subject = Newsletter registration
@@ -122,8 +125,9 @@ plugin.tx_powermail.settings.setup {
 }
 ```
 
-The Consents are marked with the form persistence identifier `powermail_subscription`. Address
-data, storage pid and the success settings are stored in the Consent data until the approval.
+The Consents are stored in the folder of the addresses (`pid`) and marked with the form
+persistence identifier `powermail_subscription`. Address data, storage pid and the success
+settings are stored in the Consent data until the approval.
 
 ## RegisteraddressConnector (deprecated)
 

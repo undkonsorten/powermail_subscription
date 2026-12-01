@@ -19,6 +19,7 @@ use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 use TYPO3\CMS\Extbase\Persistence\PersistenceManagerInterface;
 use TYPO3\CMS\Fluid\View\TemplatePaths;
 use Undkonsorten\FormSubscription\Service\AddressSyncServiceInterface;
+use Undkonsorten\FormSubscription\Service\PendingConsentServiceInterface;
 use Undkonsorten\PowermailSubscription\Exception\MissingConfigurationException;
 
 /**
@@ -35,6 +36,11 @@ use Undkonsorten\PowermailSubscription\Exception\MissingConfigurationException;
  * success page and mail) is stored in the Consent data; form_subscription clears it on
  * unsubscription, form_consent on dismissal.
  *
+ * The Consent is stored in the folder of the addresses ("pid" of the finisher configuration), like
+ * form_subscription requires it for its forms: one folder is one newsletter. Pending Consents of
+ * earlier submissions for the same folder and address are expired before a new confirmation mail
+ * is sent, so only the link in the newest mail works.
+ *
  * Configuration: plugin.tx_powermail.settings.setup.finishers.<n>.config.formSubscription,
  * see Readme.md.
  */
@@ -50,6 +56,7 @@ final class FormSubscriptionConnector implements ConfigurableConnectorInterface
 
     public function __construct(
         private readonly AddressSyncServiceInterface $addressSyncService,
+        private readonly PendingConsentServiceInterface $pendingConsentService,
         private readonly HashService $hashService,
         private readonly PersistenceManagerInterface $persistenceManager,
         private readonly MailerInterface $mailer,
@@ -84,6 +91,9 @@ final class FormSubscriptionConnector implements ConfigurableConnectorInterface
         if ($this->addressSyncService->addressExists($pid, $email)) {
             return;
         }
+
+        // Only the link in the newest mail works (same newsletter = same folder)
+        $this->pendingConsentService->expirePendingConsents($pid, self::CONSENT_IDENTIFIER, $email);
 
         // additionalProperties: tt_address column => powermail field marker
         $address = ['email' => $email];
@@ -123,11 +133,7 @@ final class FormSubscriptionConnector implements ConfigurableConnectorInterface
             ->setOriginalRequestParameters(JsonType::fromArray([]))
             ->setState(ConsentStateType::createNew())
             ->setValidUntil($approvalPeriod > 0 ? new \DateTime('@' . ($now + $approvalPeriod)) : null);
-
-        $consentStoragePid = (int)($this->settings['consentStoragePid'] ?? 0);
-        if ($consentStoragePid > 0) {
-            $consent->setPid($consentStoragePid);
-        }
+        $consent->setPid($pid);
 
         $consent->setValidationHash($this->hashService->generate($consent));
 
