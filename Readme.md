@@ -12,6 +12,12 @@ registration extension:
 
 Both packages are only suggested, install the one for your connector in your project.
 
+## Requirements
+
+- TYPO3 13.4 or 14.3
+- [powermail](https://github.com/in2code-de/powermail) 13 or 14
+- The package of your connector, see above
+
 ## Usage
 
 * Install the extension and the package needed by your connector
@@ -51,7 +57,8 @@ Newsletter sign-up with double opt-in via form_consent. form_subscription adds t
 
 1. The connector creates a form_consent Consent and sends the double opt-in mail (template
    `ConsentMail`, same template paths as the Consent finisher of form_consent:
-   `plugin.tx_formconsent.view`). Nothing happens if the address is already subscribed.
+   `plugin.tx_formconsent.view`, can be extended per finisher with `templateRootPaths`,
+   `partialRootPaths` and `layoutRootPaths`). Nothing happens if the address is already subscribed.
 2. On approval (confirmation page with the form_consent plugin) the address is added to
    `tt_address` with a reference to the Consent, the optional success mail is sent and the
    visitor is redirected to the optional success page.
@@ -90,6 +97,8 @@ plugin.tx_powermail.settings.setup {
           # optional, defaults: ConsentMail, 1, 1, 1
           # templateName = ConsentMail
           # templateRootPaths.100 = EXT:my_site_package/Resources/Private/FormConsent/Templates/
+          # partialRootPaths.100 = EXT:my_site_package/Resources/Private/FormConsent/Partials/
+          # layoutRootPaths.100 = EXT:my_site_package/Resources/Private/FormConsent/Layouts/
           # showDismissLink = 1
           # requireApproveVerification = 1
           # requireDismissVerification = 1
