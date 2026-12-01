@@ -1,7 +1,7 @@
 {
 	"name": "undkonsorten/powermail-subscription",
 	"type": "typo3-cms-extension",
-	"description": "Finisher for a newsletter signup within a powermail form.",
+	"description": "Undkonsorten Powermail Subscription - Finisher to subscribe e.g. to a newsletter on a powermail form.",
 	"homepage": "https://www.undkonsorten.com",
 	"license": [
 		"GPL-2.0+"
@@ -40,7 +40,11 @@
 			"dev-typo3-14": "1.1.x-dev"
 		},
 		"typo3/cms": {
-			"extension-key": "powermail_subscription"
+			"extension-key": "powermail_subscription",
+			"version": "1.0.0",
+			"Package": {
+				"providesPackages": {}
+			}
 		}
 	}
 }

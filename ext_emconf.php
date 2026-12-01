@@ -3,7 +3,7 @@
 /** @noinspection PhpUndefinedVariableInspection */
 $EM_CONF[$_EXTKEY] = [
     'title' => 'Undkonsorten Powermail Subscription',
-    'description' => 'Finisher to subscribe e.g. newsletter on a powermail form.',
+    'description' => 'Finisher to subscribe e.g. to a newsletter on a powermail form.',
     'category' => 'backend',
     'author' => 'undkonsorten',
     'author_email' => 'nowak@undkonsorten.com',
