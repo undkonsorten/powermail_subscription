@@ -33,16 +33,17 @@ class SubscriptionFinisher extends AbstractFinisher
     {
         $mail = $this->getMail();
 
-        if(!$this->configuration['subscriptionField'] || !$this->configuration['consentField'] || !$this->configuration['pid']) {
+        if (empty($this->configuration['subscriptionField']) || empty($this->configuration['consentField']) || empty($this->configuration['pid'])) {
             return;
         }
 
-        $userSubscription = $mail->getAnswersByFieldMarker()[$this->configuration['subscriptionField']]?->getValue();
+        $answers = $mail->getAnswersByFieldMarker();
+        $userSubscription = ($answers[$this->configuration['subscriptionField']] ?? null)?->getValue();
         if (empty($userSubscription)) {
             return;
         }
 
-        $consentText = $mail->getAnswersByFieldMarker()[$this->configuration['consentField']]?->getValue();
+        $consentText = ($answers[$this->configuration['consentField']] ?? null)?->getValue();
         if ($consentText === null) {
             $consentField = array_values(array_filter($mail->getForm()->getFields(), fn (Field $field) => $field->getMarker() === $this->configuration['consentField']))[0] ?? null;
             $consentText = $consentField?->getText();
